@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Yankı",
+    "slug": "yanki",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#061018",
+    "android": {
+      "package": "com.yanki.asistan",
+      "permissions": ["android.permission.RECORD_AUDIO", "com.android.alarm.permission.SET_ALARM"]
+    },
+    "plugins": [
+      ["expo-speech-recognition", { "microphonePermission": "Yankı sizi duyabilmek için mikrofonu kullanır." }],
+      ["llama.rn", { "enableOpenCL": false }],
+      ["expo-build-properties", { "android": { "buildArchs": ["arm64-v8a"] } }]
+    ]
+  }
+}

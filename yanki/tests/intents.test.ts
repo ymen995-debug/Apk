@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { parseIntent, takeSentences } from '../src/services/intents.ts';
+
+assert.deepEqual(parseIntent('Saat kaç?'), { type: 'time' });
+assert.deepEqual(parseIntent('sabah 7 buçukta alarm kur'), { type: 'alarm', hour: 7, minute: 30 });
+assert.deepEqual(parseIntent('akşam sekize alarm kur'), { type: 'alarm', hour: 20, minute: 0 });
+assert.deepEqual(parseIntent('dörde alarm kur'), { type: 'alarm', hour: 4, minute: 0 });
+assert.deepEqual(parseIntent("07:45'e alarm ayarla"), { type: 'alarm', hour: 7, minute: 45 });
+assert.deepEqual(parseIntent('on beş dakikalık zamanlayıcı kur'), { type: 'timer', seconds: 900 });
+assert.deepEqual(parseIntent('10 dakika sonra alarm kur'), { type: 'timer', seconds: 600 });
+assert.deepEqual(parseIntent('öğleden sonra 3 için alarm kur'), { type: 'alarm', hour: 15, minute: 0 });
+assert.deepEqual(parseIntent('12 çarpı 5 kaç eder'), { type: 'math', result: 60 });
+assert.equal((parseIntent("Google'da hava durumu ara") as { url: string }).url, 'https://www.google.com/search?q=hava%20durumu');
+assert.equal((parseIntent("YouTube'da kedi videoları aç") as { label: string }).label, 'YouTube');
+assert.equal((parseIntent("Spotify'da Barış Manço çal") as { label: string }).label, 'Spotify');
+assert.equal((parseIntent('Kadıköy için yol tarifi ver') as { label: string }).label, 'Harita');
+assert.deepEqual(parseIntent('Not al: süt al'), { type: 'note', text: 'süt al' });
+assert.equal(parseIntent('bana bir masal anlat'), null);
+assert.deepEqual(takeSentences('Merhaba dostum. Pi 3.14 eder. Bir de'), { ready: ['Merhaba dostum.', 'Pi 3.14 eder.'], rest: 'Bir de' });
+console.log('Tüm komut testleri geçti');

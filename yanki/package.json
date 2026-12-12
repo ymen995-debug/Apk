@@ -1,0 +1,32 @@
+{
+  "name": "yanki",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types tests/intents.test.ts"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "expo": "~56.0.0",
+    "expo-build-properties": "~56.0.0",
+    "expo-device": "~56.0.0",
+    "expo-file-system": "~56.0.0",
+    "expo-intent-launcher": "~56.0.0",
+    "expo-keep-awake": "~56.0.0",
+    "expo-speech": "~56.0.0",
+    "expo-speech-recognition": "^56.0.4",
+    "expo-status-bar": "~56.0.0",
+    "llama.rn": "~0.12.0",
+    "react": "19.2.3",
+    "react-native": "~0.85.0",
+    "react-native-safe-area-context": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.0",
+    "typescript": "~5.9.0"
+  }
+}
